@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ - Aide Administrative & Fraternité</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-blue: #2563EB;
+    --primary-green: #16A34A;
+    --text-dark: #1F2937;
+    --text-light: #6B7280;
+    --bg-light: #F9FAFB;
+  }
+  
+  * {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-dark);
+  }
+  
+  body.ar {
+    font-family: 'Noto Sans Arabic', sans-serif;
+  }
+  
+  .coptic-text {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  
+  .site-name-large {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  
+  .site-name-small {
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.8;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  
+  .site-subtitle {
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+  
+  .page {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  
+  .page.active {
+    display: block;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .btn-primary {
+    background: var(--primary-blue);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-primary:hover {
+    background: #1D4ED8;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+  }
+  
+  .btn-secondary {
+    background: var(--primary-green);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-secondary:hover {
+    background: #15803D;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(22, 163, 74, 0.3);
+  }
+  
+  .card {
+    transition: all 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+  
+  .lang-switcher button.active {
+    background: var(--primary-blue);
+    color: white;
+  }
+  
+  input, textarea, select {
+    font-size: 18px !important;
+    transition: all 0.3s ease;
+  }
+  
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+  
+  .nav-link.active {
+    color: var(--primary-blue);
+    font-weight: 600;
+  }
+  
+  .mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  
+  .mobile-menu.open {
+    max-height: 800px;
+  }
+  
+  [dir="rtl"] {
+    text-align: right;
+  }
+  
+  [dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+  
+  .gradient-blue-green {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+  }
+  
+  .service-icon {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(22, 163, 74, 0.1) 100%);
+  }
+  
+  @media (max-width: 768px) {
+    body {
+      font-size: 18px;
+    }
+    .site-name-large {
+      font-size: 28px;
+    }
+  }
+</style>
+</head>
+<body class="bg-gray-50">
+
+<!-- Header -->
+<header class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center py-4">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+        <div class="w-12 h-12 rounded-xl gradient-blue-green flex items-center justify-center text-white text-2xl font-bold shrink-0">
+          Ⲫ
+        </div>
+        <div class="flex flex-col">
+          <div class="site-name-large coptic-text text-gray-900">ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ</div>
+          <div class="site-name-small text-gray-600" data-translate="siteNameFr">fraternité</div>
+          <div class="site-subtitle text-gray-500" data-translate="siteSubtitle">Aide Administrative & Fraternité / خدمة مجانية 100%</div>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6">
+        <a href="#" onclick="showPage('home'); return false;" class="nav-link text-gray-700 hover:text-blue-600 transition" data-translate="navHome">Accueil</a>
+        <a href="#" onclick="showPage('services'); return false;" class="nav-link text-gray-700 hover:text-blue-600 transition" data-translate="navServices">Services</a>
+        <a href="#" onclick="showPage('rdv'); return false;" class="nav-link text-gray-700 hover:text-blue-600 transition" data-translate="navRdv">Prendre RDV</a>
+        <a href="#" onclick="showPage('housing'); return false;" class="nav-link text-gray-700 hover:text-blue-600 transition" data-translate="navHousing">Logement</a>
+        <a href="#" onclick="showPage('health'); return false;" class="nav-link text-gray-700 hover:text-blue-600 transition" data-translate="navHealth">Santé</a>
+        <a href="#" onclick="showPage('work'); return false;" class="nav-link text-gray-700 hover:text-blue-600 transition" data-translate="navWork">Emploi</a>
+        <a href="#" onclick="showPage('volunteer'); return false;" class="nav-link text-gray-700 hover:text-blue-600 transition" data-translate="navVolunteer">Bénévolat</a>
+        <a href="#" onclick="showPage('about'); return false;" class="nav-link text-gray-700 hover:text-blue-600 transition" data-translate="navAbout">À propos</a>
+        <a href="#" onclick="showPage('contact'); return false;" class="nav-link text-gray-700 hover:text-blue-600 transition" data-translate="navContact">Contact</a>
+      </nav>
+
+      <!-- Lang Switcher + Mobile Menu Btn -->
+      <div class="flex items-center gap-3">
+        <div class="lang-switcher flex bg-gray-100 rounded-lg p-1">
+          <button onclick="switchLang('fr')" id="lang-fr" class="px-3 py-1 rounded-md text-sm font-semibold transition">FR</button>
+          <button onclick="switchLang('en')" id="lang-en" class="px-3 py-1 rounded-md text-sm font-semibold transition">EN</button>
+          <button onclick="switchLang('ar')" id="lang-ar" class="px-3 py-1 rounded-md text-sm font-semibold transition">AR</button>
+        </div>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-gray-700 hover:text-blue-600">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu lg:hidden border-t border-gray-200">
+      <nav class="flex flex-col py-4 gap-2">
+        <a href="#" onclick="showPage('home'); toggleMobileMenu(); return false;" class="nav-link px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-translate="navHome">Accueil</a>
+        <a href="#" onclick="showPage('services'); toggleMobileMenu(); return false;" class="nav-link px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-translate="navServices">Services</a>
+        <a href="#" onclick="showPage('rdv'); toggleMobileMenu(); return false;" class="nav-link px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-translate="navRdv">Prendre RDV</a>
+        <a href="#" onclick="showPage('housing'); toggleMobileMenu(); return false;" class="nav-link px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-translate="navHousing">Logement</a>
+        <a href="#" onclick="showPage('health'); toggleMobileMenu(); return false;" class="nav-link px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-translate="navHealth">Santé</a>
+        <a href="#" onclick="showPage('work'); toggleMobileMenu(); return false;" class="nav-link px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-translate="navWork">Emploi</a>
+        <a href="#" onclick="showPage('volunteer'); toggleMobileMenu(); return false;" class="nav-link px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-translate="navVolunteer">Bénévolat</a>
+        <a href="#" onclick="showPage('about'); toggleMobileMenu(); return false;" class="nav-link px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-translate="navAbout">À propos</a>
+        <a href="#" onclick="showPage('contact'); toggleMobileMenu(); return false;" class="nav-link px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-translate="navContact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="min-h-screen">
+
+<!-- PAGE 1: HOME -->
+<div id="page-home" class="page active">
+  <!-- Hero -->
+  <section class="gradient-blue-green text-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="inline-block bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
+            <i class="fas fa-heart mr-2"></i>
+            <span data-translate="heroTag">Service 100% Gratuit</span>
+          </div>
+          <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight" data-translate="heroTitle">Votre aide administrative et fraternelle</h1>
+          <p class="text-xl md:text-2xl mb-8 text-white/90" data-translate="heroDesc">Accompagnement gratuit pour vos démarches, traducteurs arabe↔français, aide au logement, santé et emploi pour tous les immigrants.</p>
+          <div class="flex flex-wrap gap-4">
+            <button onclick="showPage('rdv')" class="btn-primary px-8 py-4 rounded-xl text-white font-semibold text-lg shadow-lg">
+              <i class="fas fa-calendar-check mr-2"></i>
+              <span data-translate="heroBtnRdv">Prendre RDV</span>
+            </button>
+            <button onclick="showPage('volunteer')" class="bg-white text-blue-600 px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:bg-gray-50 transition">
+              <i class="fas fa-hands-helping mr-2"></i>
+              <span data-translate="heroBtnVolunteer">Devenir Bénévole</span>
+            </button>
+          </div>
+        </div>
+        <div class="hidden md:block">
+          <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border-white/20">
+            <div class="grid grid-cols-2 gap-6">
+              <div class="bg-white/20 rounded-2xl p-6 text-center">
+                <i class="fas fa-file-alt text-5xl mb-3"></i>
+                <div class="font-bold" data-translate="heroCard1">Papiers</div>
+              </div>
+              <div class="bg-white/20 rounded-2xl p-6 text-center">
+                <i class="fas fa-home text-5xl mb-3"></i>
+                <div class="font-bold" data-translate="heroCard2">Logement</div>
+              </div>
+              <div class="bg-white/20 rounded-2xl p-6 text-center">
+                <i class="fas fa-heartbeat text-5xl mb-3"></i>
+                <div class="font-bold" data-translate="heroCard3">Santé</div>
+              </div>
+              <div class="bg-white/20 rounded-2xl p-6 text-center">
+                <i class="fas fa-briefcase text-5xl mb-3"></i>
+                <div class="font-bold" data-translate="heroCard4">Emploi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Service Banner -->
+  <section class="bg-green-50 border-y-4 border-green-600 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-center gap-4 text-center">
+        <i class="fas fa-check-circle text-green-600 text-3xl"></i>
+        <p class="text-xl md:text-2xl font-bold text-green-800" data-translate="freeBanner">Tous nos services sont 100% gratuits. / All our services are 100% free. / جميع خدماتنا مجانية 100%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Overview -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-extrabold mb-4" data-translate="servicesTitle">Nos Services d'Aide</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-translate="servicesDesc">Une équipe de bénévoles dévoués pour vous accompagner dans toutes vos démarches avec fraternité</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="card bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+          <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+            <i class="fas fa-file-signature text-blue-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3" data-translate="service1Title">Aide Administrative</h3>
+          <p class="text-gray-600 mb-4" data-translate="service1Desc">Formulaires, demandes, documents officiels. Traducteurs arabe↔français disponibles pour vos rendez-vous.</p>
+          <button onclick="showPage('services')" class="text-blue-600 font-semibold hover:gap-2 transition-all flex items-center gap-1">
+            <span data-translate="learnMore">En savoir plus</span>
+            <i class="fas fa-arrow-right rtl-flip"></i>
+          </button>
+        </div>
+        <div class="card bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+          <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+            <i class="fas fa-home text-green-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3" data-translate="service2Title">Aide au Logement</h3>
+          <p class="text-gray-600 mb-4" data-translate="service2Desc">Recherche de logement, dossiers, accompagnement aux visites, aide aux garanties et démarches.</p>
+          <button onclick="showPage('housing')" class="text-green-600 font-semibold hover:gap-2 transition-all flex items-center gap-1">
+            <span data-translate="learnMore">En savoir plus</span>
+            <i class="fas fa-arrow-right rtl-flip"></i>
+          </button>
+        </div>
+        <div class="card bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+          <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+            <i class="fas fa-heartbeat text-blue-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3" data-translate="service3Title">Accès à la Santé</h3>
+          <p class="text-gray-600 mb-4" data-translate="service3Desc">Inscription médicale, prise de RDV, accompagnement et traduction lors des consultations.</p>
+          <button onclick="showPage('health')" class="text-blue-600 font-semibold hover:gap-2 transition-all flex items-center gap-1">
+            <span data-translate="learnMore">En savoir plus</span>
+            <i class="fas fa-arrow-right rtl-flip"></i>
+          </button>
+        </div>
+        <div class="card bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+          <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+            <i class="fas fa-briefcase text-green-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3" data-translate="service4Title">Emploi & Formation</h3>
+          <p class="text-gray-600 mb-4" data-translate="service4Desc">CV, lettre de motivation, préparation entretiens, orientation vers formations et offres d'emploi.</p>
+          <button onclick="showPage('work')" class="text-green-600 font-semibold hover:gap-2 transition-all flex items-center gap-1">
+            <span data-translate="learnMore">En savoir plus</span>
+            <i class="fas fa-arrow-right rtl-flip"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-6" data-translate="ctaTitle">Besoin d'aide ? Prenez rendez-vous</h2>
+      <p class="text-xl text-gray-600 mb-8" data-translate="ctaDesc">Nos bénévoles et traducteurs arabe↔français sont là pour vous aider gratuitement</p>
+      <button onclick="showPage('rdv')" class="btn-secondary px-10 py-5 rounded-xl text-white font-bold text-xl shadow-xl">
+        <i class="fas fa-calendar-plus mr-3"></i>
+        <span data-translate="ctaBtn">Réserver un RDV Gratuit</span>
+      </button>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE 2: SERVICES -->
+<div id="page-services" class="page">
+  <section class="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-translate="servicesPageTitle">Services Administratifs</h1>
+      <p class="text-xl text-blue-100" data-translate="servicesPageDesc">Accompagnement complet et gratuit pour toutes vos démarches</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <div class="bg-blue-50 rounded-2xl p-8 border-l-4 border-blue-600">
+          <i class="fas fa-language text-blue-600 text-4xl mb-4"></i>
+          <h3 class="text-2xl font-bold mb-3" data-translate="translatorTitle">Traducteurs Arabe↔Français</h3>
+          <p class="text-gray-700 text-lg mb-4" data-translate="translatorDesc">Nos bénévoles traducteurs vous accompagnent gratuitement à tous vos rendez-vous administratifs, médicaux ou juridiques pour faciliter la communication.</p>
+          <div class="bg-white rounded-lg p-4">
+            <p class="font-semibold text-blue-800"><i class="fas fa-check-circle mr-2"></i><span data-translate="freeService">Service 100% Gratuit</span></p>
+          </div>
+        </div>
+        <div class="bg-green-50 rounded-2xl p-8 border-l-4 border-green-600">
+          <i class="fas fa-file-alt text-green-600 text-4xl mb-4"></i>
+          <h3 class="text-2xl font-bold mb-3" data-translate="formsTitle">Aide aux Formulaires</h3>
+          <p class="text-gray-700 text-lg mb-4" data-translate="formsDesc">Remplissage de tous types de formulaires, demandes officielles, courriers administratifs. Nous vous expliquons chaque étape et vérifions vos dossiers.</p>
+          <div class="bg-white rounded-lg p-4">
+            <p class="font-semibold text-green-800"><i class="fas fa-check-circle mr-2"></i><span data-translate="freeService">Service 100% Gratuit</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gray-50 rounded-2xl p-8 md:p-12">
+        <h2 class="text-3xl font-bold mb-6" data-translate="docsTitle">Documents que nous pouvons vous aider à obtenir</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="flex items-start gap-3">
+            <i class="fas fa-check text-green-600 text-xl mt-1"></i>
+            <div>
+              <h4 class="font-bold text-lg" data-translate="doc1">Carte d'identité</h4>
+              <p class="text-gray-600" data-translate="doc1Desc">Demande et renouvellement</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i class="fas fa-check text-green-600 text-xl mt-1"></i>
+            <div>
+              <h4 class="font-bold text-lg" data-translate="doc2">Actes officiels</h4>
+              <p class="text-gray-600" data-translate="doc2Desc">Naissance, mariage, etc.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i class="fas fa-check text-green-600 text-xl mt-1"></i>
+            <div>
+              <h4 class="font-bold text-lg" data-translate="doc3">Allocations</h4>
+              <p class="text-gray-600" data-translate="doc3Desc">CAF, aides sociales</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i class="fas fa-check text-green-600 text-xl mt-1"></i>
+            <div>
+              <h4 class="font-bold text-lg" data-translate="doc4">Immatriculation</h4>
+              <p class="text-gray-600" data-translate="doc4Desc">Sécurité sociale</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i class="fas fa-check text-green-600 text-xl mt-1"></i>
+            <div>
+              <h4 class="font-bold text-lg" data-translate="doc5">Ouverture de droits</h4>
+              <p class="text-gray-600" data-translate="doc5Desc">AMU, CMU</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i class="fas fa-check text-green-600 text-xl mt-1"></i>
+            <div>
+              <h4 class="font-bold text-lg" data-translate="doc6">Autres demandes</h4>
+              <p class="text-gray-600" data-translate="doc6Desc">Tout type de démarche</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <button onclick="showPage('rdv')" class="btn-primary px-10 py-5 rounded-xl text-white font-bold text-xl shadow-xl">
+          <i class="fas fa-calendar-check mr-3"></i>
+          <span data-translate="bookRdvBtn">Prendre Rendez-vous</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE 3: RDV BOOKING -->
+<div id="page-rdv" class="page">
+  <section class="bg-gradient-to-br from-green-600 to-green-800 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-translate="rdvTitle">Prendre un Rendez-vous</h1>
+      <p class="text-xl text-green-100" data-translate="rdvDesc">Remplissez le formulaire, nous vous recontacterons rapidement</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-xl mb-8">
+        <div class="flex items-start gap-4">
+          <i class="fas fa-info-circle text-blue-600 text-3xl mt-1"></i>
+          <div>
+            <h3 class="font-bold text-xl text-blue-900 mb-2" data-translate="rdvNoticeTitle">Important</h3>
+            <p class="text-blue-800 text-lg" data-translate="rdvNotice">Après l'envoi de votre demande, une copie de votre email sera envoyée automatiquement à votre adresse et à l'équipe ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ. Nous vous répondrons dans les 48h.</p>
+            <p class="text-blue-800 text-lg font-semibold mt-3" data-translate="rdvFree">Service 100% Gratuit - Traducteurs arabe↔français disponibles</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+        <form id="rdvForm" onsubmit="handleRdvSubmit(event)">
+          <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label class="block font-semibold mb-2 text-gray-700" data-translate="formName">Nom et prénom *</label>
+              <input type="text" name="name" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-600" placeholder="Votre nom complet">
+            </div>
+            <div>
+              <label class="block font-semibold mb-2 text-gray-700" data-translate="formPhone">Téléphone *</label>
+              <input type="tel" name="phone" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-600" placeholder="06 12 34 56 78">
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <label class="block font-semibold mb-2 text-gray-700" data-translate="formEmail">Adresse email *</label>
+            <input type="email" name="email" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-600" placeholder="votre@email.com">
+          </div>
+
+          <div class="mb-6">
+            <label class="block font-semibold mb-2 text-gray-700" data-translate="formAddress">Adresse complète *</label>
+            <input type="text" name="address" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-600" placeholder="N°, rue, code postal, ville">
+          </div>
+
+          <div class="mb-6">
+            <label class="block font-semibold mb-2 text-gray-700" data-translate="formObject">Objet de la demande *</label>
+            <select name="object" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-600">
+              <option value="" data-translate="formSelectChoice">Choisir une option</option>
+              <option value="admin" data-translate="formObjectAdmin">Aide administrative / Papiers</option>
+              <option value="housing" data-translate="formObjectHousing">Aide au logement</option>
+              <option value="health" data-translate="formObjectHealth">Accès à la santé</option>
+              <option value="work" data-translate="formObjectWork">Emploi / Formation</option>
+              <option value="translator" data-translate="formObjectTranslator">Besoin de traducteur arabe↔français</option>
+              <option value="other" data-translate="formObjectOther">Autre demande</option>
+            </select>
+          </div>
+
+          <div class="mb-6">
+            <label class="block font-semibold mb-2 text-gray-700" data-translate="formDeadline">Date d'expiration de la demande (si applicable)</label>
+            <input type="date" name="deadline" class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-600">
+            <p class="text-gray-500 text-sm mt-2" data-translate="formDeadlineHelp">Si votre démarche a une date limite</p>
+          </div>
+
+          <div class="mb-8">
+            <label class="block font-semibold mb-2 text-gray-700" data-translate="formDetails">Détails de votre demande *</label>
+            <textarea name="details" required rows="6" class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-600" placeholder="Décrivez votre situation et vos besoins..."></textarea>
+          </div>
+
+          <div class="mb-8 bg-green-50 rounded-xl p-6">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" required class="mt-1 w-5 h-5 text-blue-600 rounded">
+              <span class="text-gray-700" data-translate="formConsent">J'accepte que mes informations soient utilisées par l'équipe ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ pour traiter ma demande. Service 100% gratuit.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full btn-secondary py-5 rounded-xl text-white font-bold text-xl shadow-lg">
+            <i class="fas fa-paper-plane mr-3"></i>
+            <span data-translate="formSubmit">Envoyer ma demande</span>
+          </button>
+        </form>
+
+        <div id="rdvSuccess" class="hidden mt-8 bg-green-100 border-l-4 border-green-600 p-6 rounded-xl">
+          <div class="flex items-start gap-4">
+            <i class="fas fa-check-circle text-green-600 text-3xl"></i>
+            <div>
+              <h3 class="font-bold text-xl text-green-900 mb-2" data-translate="successTitle">Demande envoyée avec succès!</h3>
+              <p class="text-green-800 text-lg" data-translate="successMsg">Nous avons bien reçu votre demande. Une copie a été envoyée à votre email. Notre équipe vous recontactera sous 48h.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE 4: HOUSING -->
+<div id="page-housing" class="page">
+  <section class="bg-gradient-to-br from-blue-600 to-green-600 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-translate="housingTitle">Aide au Logement</h1>
+      <p class="text-xl text-white/90" data-translate="housingDesc">Accompagnement gratuit pour trouver et obtenir un logement</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <div class="card bg-white rounded-2xl p-8 shadow-lg border-2 border-blue-100">
+          <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+            <i class="fas fa-search text-blue-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3" data-translate="housingService1">Recherche de logement</h3>
+          <p class="text-gray-600 text-lg" data-translate="housingService1Desc">Nous vous aidons à trouver des offres adaptées à votre situation et votre budget dans le parc privé et social.</p>
+        </div>
+        <div class="card bg-white rounded-2xl p-8 shadow-lg border-2 border-green-100">
+          <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mb-6">
+            <i class="fas fa-file-contract text-green-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3" data-translate="housingService2">Constitution de dossier</h3>
+          <p class="text-gray-600 text-lg" data-translate="housingService2Desc">Préparation complète de votre dossier : garants, justificatifs, attestations. Vérification avant dépôt.</p>
+        </div>
+        <div class="card bg-white rounded-2xl p-8 shadow-lg border-2 border-blue-100">
+          <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+            <i class="fas fa-handshake text-blue-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3" data-translate="housingService3">Accompagnement</h3>
+          <p class="text-gray-600 text-lg" data-translate="housingService3Desc">Présence aux visites, aide à la négociation, lecture et explication du bail. Traducteurs disponibles.</p>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-blue-50 to-green-50 rounded-2xl p-8 md:p-12">
+        <h2 class="text-3xl font-bold mb-6" data-translate="housingTipsTitle">Nos conseils logement</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <h4 class="font-bold text-xl mb-4 text-blue-700" data-translate="housingTip1Title">Documents nécessaires</h4>
+            <ul class="space-y-3 text-lg text-gray-700">
+              <li class="flex items-start gap-3"><i class="fas fa-check text-green-600 mt-1"></i><span data-translate="housingDoc1">Pièce d'identité en cours de validité</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check text-green-600 mt-1"></i><span data-translate="housingDoc2">3 derniers bulletins de salaire ou justificatifs</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check text-green-600 mt-1"></i><span data-translate="housingDoc3">Avis d'imposition</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check text-green-600 mt-1"></i><span data-translate="housingDoc4">Justificatif de domicile actuel</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-xl mb-4 text-green-700" data-translate="housingTip2Title">Aides disponibles</h4>
+            <ul class="space-y-3 text-lg text-gray-700">
+              <li class="flex items-start gap-3"><i class="fas fa-info-circle text-blue-600 mt-1"></i><span data-translate="housingAid1">APL - Aide personnalisée au logement</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-info-circle text-blue-600 mt-1"></i><span data-translate="housingAid2">FSL - Fonds de solidarité logement</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-info-circle text-blue-600 mt-1"></i><span data-translate="housingAid3">Garantie Visale (garant gratuit)</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-info-circle text-blue-600 mt-1"></i><span data-translate="housingAid4">Loca-Pass (avance de caution)</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 bg-white rounded-xl p-6 border-l-4 border-green-600">
+          <p class="text-lg font-semibold text-green-800"><i class="fas fa-heart mr-2"></i><span data-translate="housingFreeReminder">Tous nos services d'aide au logement sont 100% gratuits</span></p>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <button onclick="showPage('rdv')" class="btn-primary px-10 py-5 rounded-xl text-white font-bold text-xl shadow-xl">
+          <i class="fas fa-home mr-3"></i>
+          <span data-translate="housingCtaBtn">Demander de l'aide logement</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE 5: HEALTH -->
+<div id="page-health" class="page">
+  <section class="bg-gradient-to-br from-green-600 to-blue-600 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-translate="healthTitle">Accès à la Santé</h1>
+      <p class="text-xl text-white/90" data-translate="healthDesc">Accompagnement médical gratuit avec traducteurs</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <div class="bg-green-50 rounded-2xl p-8 border-l-4 border-green-600">
+          <i class="fas fa-user-md text-green-600 text-4xl mb-4"></i>
+          <h3 class="text-2xl font-bold mb-3" data-translate="healthService1">Ouverture de droits</h3>
+          <p class="text-gray-700 text-lg mb-4" data-translate="healthService1Desc">Aide pour l'inscription à la sécurité sociale, AMU, CMU. Constitution des dossiers et suivi des demandes.</p>
+        </div>
+        <div class="bg-blue-50 rounded-2xl p-8 border-l-4 border-blue-600">
+          <i class="fas fa-language text-blue-600 text-4xl mb-4"></i>
+          <h3 class="text-2xl font-bold mb-3" data-translate="healthService2">Traducteurs médicaux</h3>
+          <p class="text-gray-700 text-lg mb-4" data-translate="healthService2Desc">Nos bénévoles traducteurs arabe↔français vous accompagnent gratuitement à vos rendez-vous médicaux pour faciliter le dialogue avec les professionnels de santé.</p>
+        </div>
+      </div>
+
+      <div class="bg-gray-50 rounded-2xl p-8 md:p-12 mb-12">
+        <h2 class="text-3xl font-bold mb-8" data-translate="healthStepsTitle">Comment nous vous aidons</h2>
+        <div class="grid md:grid-cols-4 gap-6">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+            <h4 class="font-bold text-lg mb-2" data-translate="healthStep1">Prise de contact</h4>
+            <p class="text-gray-600" data-translate="healthStep1Desc">Vous prenez RDV avec nous</p>
+          </div>
+          <div class="text-center">
+            <div class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+            <h4 class="font-bold text-lg mb-2" data-translate="healthStep2">Évaluation</h4>
+            <p class="text-gray-600" data-translate="healthStep2Desc">Nous évaluons vos besoins</p>
+          </div>
+          <div class="text-center">
+            <div class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+            <h4 class="font-bold text-lg mb-2" data-translate="healthStep3">Démarches</h4>
+            <p class="text-gray-600" data-translate="healthStep3Desc">Aide aux inscriptions et RDV</p>
+          </div>
+          <div class="text-center">
+            <div class="w-16 h-16 bg-green-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">4</div>
+            <h4 class="font-bold text-lg mb-2" data-translate="healthStep4">Accompagnement</h4>
+            <p class="text-gray-600" data-translate="healthStep4Desc">Présence aux consultations</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-blue-600 text-white rounded-2xl p-8 md:p-12">
+        <div class="flex items-start gap-6">
+          <i class="fas fa-heartbeat text-5xl"></i>
+          <div>
+            <h3 class="text-2xl font-bold mb-4" data-translate="healthEmergency">En cas d'urgence</h3>
+            <p class="text-xl text-blue-50 mb-4" data-translate="healthEmergencyDesc">Pour toute urgence médicale, composez le 15 (SAMU) ou le 112. Notre association ne gère pas les urgences mais vous accompagne pour tous vos suivis médicaux.</p>
+            <p class="text-lg font-semibold"><i class="fas fa-check-circle mr-2"></i><span data-translate="healthFree">Service d'accompagnement 100% gratuit</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <button onclick="showPage('rdv')" class="btn-secondary px-10 py-5 rounded-xl text-white font-bold text-xl shadow-xl">
+          <i class="fas fa-heartbeat mr-3"></i>
+          <span data-translate="healthCtaBtn">Demander aide médicale</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE 6: WORK -->
+<div id="page-work" class="page">
+  <section class="bg-gradient-to-br from-blue-600 to-green-600 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-translate="workTitle">Emploi & Formation</h1>
+      <p class="text-xl text-white/90" data-translate="workDesc">Accompagnement vers l'emploi et la formation professionnelle</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <div class="card bg-white rounded-2xl p-8 shadow-lg border-2 border-blue-100">
+          <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+            <i class="fas fa-file-alt text-blue-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3" data-translate="workService1">CV & Lettre</h3>
+          <p class="text-gray-600 text-lg" data-translate="workService1Desc">Création et amélioration de votre CV, rédaction de lettres de motivation personnalisées. Traducteurs disponibles.</p>
+        </div>
+        <div class="card bg-white rounded-2xl p-8 shadow-lg border-2 border-green-100">
+          <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mb-6">
+            <i class="fas fa-user-tie text-green-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3" data-translate="workService2">Préparation entretiens</h3>
+          <p class="text-gray-600 text-lg" data-translate="workService2Desc">Simulation d'entretiens d'embauche, conseils personnalisés, techniques de communication professionnelle.</p>
+        </div>
+        <div class="card bg-white rounded-2xl p-8 shadow-lg border-2 border-blue-100">
+          <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+            <i class="fas fa-graduation-cap text-blue-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3" data-translate="workService3">Formations</h3>
+          <p class="text-gray-600 text-lg" data-translate="workService3Desc">Orientation vers des formations professionnelles, cours de français, validation des acquis et compétences.</p>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-blue-50 to-green-50 rounded-2xl p-8 md:p-12">
+        <h2 class="text-3xl font-bold mb-8" data-translate="workResourcesTitle">Ressources pour l'emploi</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-xl p-6 shadow">
+            <h4 class="font-bold text-xl mb-4 text-blue-700 flex items-center gap-3">
+              <i class="fas fa-briefcase"></i>
+              <span data-translate="workResource1">Plateformes d'emploi</span>
+            </h4>
+            <ul class="space-y-3 text-lg text-gray-700">
+              <li class="flex items-start gap-3"><i class="fas fa-angle-right text-blue-600 mt-1"></i><span>France Travail (ex Pôle Emploi)</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-angle-right text-blue-600 mt-1"></i><span data-translate="workSite2">Sites d'offres locales</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-angle-right text-blue-600 mt-1"></i><span data-translate="workSite3">Agences d'intérim</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-angle-right text-blue-600 mt-1"></i><span data-translate="workSite4">Réseau associatif</span></li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow">
+            <h4 class="font-bold text-xl mb-4 text-green-700 flex items-center gap-3">
+              <i class="fas fa-certificate"></i>
+              <span data-translate="workResource2">Formations accessibles</span>
+            </h4>
+            <ul class="space-y-3 text-lg text-gray-700">
+              <li class="flex items-start gap-3"><i class="fas fa-angle-right text-green-600 mt-1"></i><span data-translate="workForm1">Cours de français (FLE)</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-angle-right text-green-600 mt-1"></i><span data-translate="workForm2">Formation professionnelle</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-angle-right text-green-600 mt-1"></i><span data-translate="workForm3">Validation des acquis (VAE)</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-angle-right text-green-600 mt-1"></i><span data-translate="workForm4">Ateliers compétences numériques</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 bg-white rounded-xl p-6 border-l-4 border-blue-600">
+          <p class="text-lg font-semibold text-blue-800"><i class="fas fa-gift mr-2"></i><span data-translate="workFree">Tous nos services d'aide à l'emploi sont 100% gratuits</span></p>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <button onclick="showPage('rdv')" class="btn-primary px-10 py-5 rounded-xl text-white font-bold text-xl shadow-xl">
+          <i class="fas fa-briefcase mr-3"></i>
+          <span data-translate="workCtaBtn">Demander aide emploi</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE 7: VOLUNTEER -->
+<div id="page-volunteer" class="page">
+  <section class="bg-gradient-to-br from-green-600 to-blue-600 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-translate="volunteerTitle">Devenir Bénévole</h1>
+      <p class="text-xl text-white/90" data-translate="volunteerDesc">Rejoignez notre équipe de fraternité et aidez les immigrants</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 mb-16">
+        <div>
+          <h2 class="text-3xl font-bold mb-6" data-translate="volunteerWhyTitle">Pourquoi devenir bénévole ?</h2>
+          <div class="space-y-6">
+            <div class="flex gap-4">
+              <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
+                <i class="fas fa-heart text-blue-600 text-2xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xl mb-2" data-translate="volunteerReason1">Faire une différence</h4>
+                <p class="text-gray-600 text-lg" data-translate="volunteerReason1Desc">Aidez concrètement des personnes dans le besoin et changez des vies</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center shrink-0">
+                <i class="fas fa-users text-green-600 text-2xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xl mb-2" data-translate="volunteerReason2">Rejoindre une communauté</h4>
+                <p class="text-gray-600 text-lg" data-translate="volunteerReason2Desc">Intégrez une équipe solidaire et bienveillante de volontaires</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
+                <i class="fas fa-graduation-cap text-blue-600 text-2xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xl mb-2" data-translate="volunteerReason3">Développer vos compétences</h4>
+                <p class="text-gray-600 text-lg" data-translate="volunteerReason3Desc">Apprenez l'arabe, le français, l'accompagnement social et plus</p>
+              </div>
+            </div>
+          </div>
+        <div class="bg-gradient-to-br from-blue-50 to-green-50 rounded-2xl p-8">
+          <h3 class="text-2xl font-bold mb-6" data-translate="volunteerNeedTitle">Profils recherchés</h3>
+          <div class="space-y-4">
+            <div class="bg-white rounded-xl p-5 shadow">
+              <div class="flex items-center gap-3 mb-2">
+                <i class="fas fa-language text-blue-600 text-2xl"></i>
+                <h4 class="font-bold text-lg" data-translate="volunteerNeed1">Traducteurs arabe↔français</h4>
+              </div>
+              <p class="text-gray-600" data-translate="volunteerNeed1Desc">Pour accompagner aux RDV médicaux et administratifs</p>
+            </div>
+            <div class="bg-white rounded-xl p-5 shadow">
+              <div class="flex items-center gap-3 mb-2">
+                <i class="fas fa-file-alt text-green-600 text-2xl"></i>
+                <h4 class="font-bold text-lg" data-translate="volunteerNeed2">Aide administrative</h4>
+              </div>
+              <p class="text-gray-600" data-translate="volunteerNeed2Desc">Pour aider aux formulaires et démarches</p>
+            </div>
+            <div class="bg-white rounded-xl p-5 shadow">
+              <div class="flex items-center gap-3 mb-2">
+                <i class="fas fa-home text-blue-600 text-2xl"></i>
+                <h4 class="font-bold text-lg" data-translate="volunteerNeed3">Accompagnement logement</h4>
+              </div>
+              <p class="text-gray-600" data-translate="volunteerNeed3Desc">Pour aider à la recherche et aux visites</p>
+            </div>
+            <div class="bg-white rounded-xl p-5 shadow">
+              <div class="flex items-center gap-3 mb-2">
+                <i class="fas fa-hand-holding-heart text-green-600 text-2xl"></i>
+                <h4 class="font-bold text-lg" data-translate="volunteerNeed4">Soutien général</h4>
+              </div>
+              <p class="text-gray-600" data-translate="volunteerNeed4Desc">Toute compétence est la bienvenue</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 border-2 border-green-200">
+        <h2 class="text-3xl font-bold mb-8 text-center" data-translate="volunteerFormTitle">Inscription Bénévole</h2>
+        <form id="volunteerForm" onsubmit="handleVolunteerSubmit(event)">
+          <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label class="block font-semibold mb-2 text-gray-700" data-translate="formVolName">Nom et prénom *</label>
+              <input type="text" name="name" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-green-600">
+            </div>
+            <div>
+              <label class="block font-semibold mb-2 text-gray-700" data-translate="formVolEmail">Email *</label>
+              <input type="email" name="email" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-green-600">
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label class="block font-semibold mb-2 text-gray-700" data-translate="formVolPhone">Téléphone *</label>
+              <input type="tel" name="phone" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-green-600">
+            </div>
+            <div>
+              <label class="block font-semibold mb-2 text-gray-700" data-translate="formVolAvail">Disponibilité *</label>
+              <select name="availability" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-green-600">
+                <option value="" data-translate="formSelectChoice">Choisir</option>
+                <option value="weekday" data-translate="volAvail1">Semaine (journée)</option>
+                <option value="evening" data-translate="volAvail2">Soirée</option>
+                <option value="weekend" data-translate="volAvail3">Week-end</option>
+                <option value="flexible" data-translate="volAvail4">Flexible</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-6">
+            <label class="block font-semibold mb-2 text-gray-700" data-translate="formVolSkills">Compétences / Domaines d'aide *</label>
+            <textarea name="skills" required rows="4" class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-green-600" placeholder="Ex: traduction arabe-français, aide administrative, accompagnement médical..."></textarea>
+          </div>
+          <div class="mb-8">
+            <label class="block font-semibold mb-2 text-gray-700" data-translate="formVolMotiv">Motivation *</label>
+            <textarea name="motivation" required rows="4" class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-green-600" placeholder="Pourquoi souhaitez-vous devenir bénévole ?"></textarea>
+          </div>
+          <button type="submit" class="w-full btn-secondary py-5 rounded-xl text-white font-bold text-xl shadow-lg">
+            <i class="fas fa-hands-helping mr-3"></i>
+            <span data-translate="formVolSubmit">Envoyer ma candidature</span>
+          </button>
+        </form>
+        <div id="volunteerSuccess" class="hidden mt-8 bg-green-100 border-l-4 border-green-600 p-6 rounded-xl">
+          <div class="flex items-start gap-4">
+            <i class="fas fa-check-circle text-green-600 text-3xl"></i>
+            <div>
+              <h3 class="font-bold text-xl text-green-900 mb-2" data-translate="volSuccessTitle">Candidature envoyée!</h3>
+              <p class="text-green-800 text-lg" data-translate="volSuccessMsg">Merci pour votre engagement! Notre équipe vous contactera rapidement pour discuter de votre bénévolat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE 8: ABOUT -->
+<div id="page-about" class="page">
+  <section class="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-translate="aboutTitle">À propos de ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ</h1>
+      <p class="text-xl text-blue-100" data-translate="aboutDesc">Notre mission de fraternité et d'entraide</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 mb-16">
+        <div>
+          <h2 class="text-3xl font-bold mb-6" data-translate="aboutMissionTitle">Notre Mission</h2>
+          <p class="text-lg text-gray-700 mb-4" data-translate="aboutMissionP1">ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ est une association 100% gratuite dédiée à l'accompagnement des immigrants et personnes en difficulté administrative en France.</p>
+          <p class="text-lg text-gray-700 mb-4" data-translate="aboutMissionP2">Notre équipe de bénévoles dévoués offre un soutien fraternel dans toutes les démarches : papiers, logement, santé, emploi. Nos traducteurs arabe↔français facilitent la communication.</p>
+          <p class="text-lg text-gray-700" data-translate="aboutMissionP3">Nous croyons en la fraternité, la solidarité et l'inclusion. Chaque personne mérite d'être accompagnée avec dignité et respect.</p>
+        </div>
+        <div class="bg-gradient-to-br from-blue-50 to-green-50 rounded-2xl p-8">
+          <h3 class="text-2xl font-bold mb-6" data-translate="aboutValuesTitle">Nos Valeurs</h3>
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center shrink-0">
+                <i class="fas fa-heart"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-1" data-translate="aboutValue1">Fraternité</h4>
+                <p class="text-gray-600" data-translate="aboutValue1Desc">Solidarité et entraide entre tous</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-green-600 text-white rounded-lg flex items-center justify-center shrink-0">
+                <i class="fas fa-hand-holding-heart"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-1" data-translate="aboutValue2">Gratuité</h4>
+                <p class="text-gray-600" data-translate="aboutValue2Desc">Tous nos services sont 100% gratuits</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center shrink-0">
+                <i class="fas fa-balance-scale"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-1" data-translate="aboutValue3">Dignité</h4>
+                <p class="text-gray-600" data-translate="aboutValue3Desc">Respect et bienveillance envers chacun</p>
+              </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-green-600 text-white rounded-lg flex items-center justify-center shrink-0">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-1" data-translate="aboutValue4">Confidentialité</h4>
+                <p class="text-gray-600" data-translate="aboutValue4Desc">Vos informations sont protégées</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-blue-600 to-green-600 text-white rounded-2xl p-8 md:p-12 text-center">
+        <i class="fas fa-users text-6xl mb-6"></i>
+        <h3 class="text-3xl font-bold mb-4" data-translate="aboutStatsTitle">Notre impact</h3>
+        <div class="grid md:grid-cols-3 gap-8 mt-8">
+          <div>
+            <div class="text-5xl font-extrabold mb-2">500+</div>
+            <div class="text-xl" data-translate="aboutStat1">Personnes aidées</div>
+          </div>
+          <div>
+            <div class="text-5xl font-extrabold mb-2">50+</div>
+            <div class="text-xl" data-translate="aboutStat2">Bénévoles actifs</div>
+          </div>
+          <div>
+            <div class="text-5xl font-extrabold mb-2">100%</div>
+            <div class="text-xl" data-translate="aboutStat3">Gratuit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE 9: CONTACT -->
+<div id="page-contact" class="page">
+  <section class="bg-gradient-to-br from-green-600 to-green-800 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4" data-translate="contactTitle">Contactez-nous</h1>
+      <p class="text-xl text-green-100" data-translate="contactDesc">Nous sommes là pour vous aider</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-3xl font-bold mb-8" data-translate="contactInfoTitle">Informations</h2>
+          <div class="space-y-6">
+            <div class="flex items-start gap-4 bg-blue-50 p-6 rounded-xl">
+              <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center shrink-0">
+                <i class="fas fa-envelope text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xl mb-1" data-translate="contactEmailLabel">Email</h4>
+                <p class="text-gray-700 text-lg">contact@phraternite.org</p>
+              </div>
+            <div class="flex items-start gap-4 bg-green-50 p-6 rounded-xl">
+              <div class="w-12 h-12 bg-green-600 text-white rounded-xl flex items-center justify-center shrink-0">
+                <i class="fas fa-phone text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xl mb-1" data-translate="contactPhoneLabel">Téléphone</h4>
+                <p class="text-gray-700 text-lg">01 23 45 67 89</p>
+                <p class="text-gray-500 text-sm mt-1" data-translate="contactPhoneHours">Lun-Ven: 9h-18h</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 bg-blue-50 p-6 rounded-xl">
+              <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center shrink-0">
+                <i class="fas fa-map-marker-alt text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xl mb-1" data-translate="contactAddressLabel">Adresse</h4>
+                <p class="text-gray-700 text-lg">123 Rue de la Fraternité<br>75000 Paris, France</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 bg-green-100 border-l-4 border-green-600 p-6 rounded-xl">
+            <p class="text-lg font-semibold text-green-800"><i class="fas fa-info-circle mr-2"></i><span data-translate="contactFree">Service 100% gratuit - Traducteurs arabe↔français disponibles</span></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="bg-gray-50 rounded-2xl p-8">
+            <h2 class="text-3xl font-bold mb-6" data-translate="contactFormTitle">Envoyez un message</h2>
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+              <div class="mb-6">
+                <label class="block font-semibold mb-2 text-gray-700" data-translate="formName">Nom et prénom *</label>
+                <input type="text" name="name" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-600">
+              </div>
+              <div class="mb-6">
+                <label class="block font-semibold mb-2 text-gray-700" data-translate="formEmail">Email *</label>
+                <input type="email" name="email" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-600">
+              </div>
+              <div class="mb-6">
+                <label class="block font-semibold mb-2 text-gray-700" data-translate="formSubject">Sujet *</label>
+                <input type="text" name="subject" required class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-600">
+              </div>
+              <div class="mb-6">
+                <label class="block font-semibold mb-2 text-gray-700" data-translate="formMessage">Message *</label>
+                <textarea name="message" required rows="6" class="w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-600"></textarea>
+              </div>
+              <button type="submit" class="w-full btn-primary py-5 rounded-xl text-white font-bold text-xl shadow-lg">
+                <i class="fas fa-paper-plane mr-3"></i>
+                <span data-translate="formSend">Envoyer</span>
+              </button>
+            </form>
+            <div id="contactSuccess" class="hidden mt-8 bg-green-100 border-l-4 border-green-600 p-6 rounded-xl">
+              <div class="flex items-start gap-4">
+                <i class="fas fa-check-circle text-green-600 text-2xl"></i>
+                <div>
+                  <h3 class="font-bold text-lg text-green-900 mb-1" data-translate="contactSuccessTitle">Message envoyé!</h3>
+                  <p class="text-green-800" data-translate="contactSuccessMsg">Nous vous répondrons dans les plus brefs délais.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-300 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-xl gradient-blue-green flex items-center justify-center text-white text-2xl font-bold">
+            Ⲫ
+          </div>
+          <div class="flex flex-col">
+            <div class="site-name-large coptic-text text-white">ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ</div>
+            <div class="site-name-small text-gray-400" data-translate="siteNameFr">fraternité</div>
+            <div class="site-subtitle text-gray-500" data-translate="siteSubtitle">Aide Administrative & Fraternité / خدمة مجانية 100%</div>
+          </div>
+        </div>
+        <p class="text-gray-400 text-lg mb-4" data-translate="footerDesc">Association d'aide administrative gratuite pour tous les immigrants avec traducteurs arabe↔français.</p>
+        <div class="bg-green-900/30 border border-green-700 rounded-lg p-4">
+          <p class="text-green-400 font-semibold"><i class="fas fa-check-circle mr-2"></i><span data-translate="footerFree">Service 100% Gratuit</span></p>
+        </div>
+      </div>
+      
+      <div>
+        <h4 class="font-bold text-white text-lg mb-4" data-translate="footerLinks">Liens rapides</h4>
+        <ul class="space-y-2">
+          <li><a href="#" onclick="showPage('services'); return false;" class="hover:text-white transition" data-translate="navServices">Services</a></li>
+          <li><a href="#" onclick="showPage('rdv'); return false;" class="hover:text-white transition" data-translate="navRdv">Prendre RDV</a></li>
+          <li><a href="#" onclick="showPage('volunteer'); return false;" class="hover:text-white transition" data-translate="navVolunteer">Bénévolat</a></li>
+          <li><a href="#" onclick="showPage('about'); return false;" class="hover:text-white transition" data-translate="navAbout">À propos</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="font-bold text-white text-lg mb-4" data-translate="footerServices">Nos aides</h4>
+        <ul class="space-y-2">
+          <li><a href="#" onclick="showPage('services'); return false;" class="hover:text-white transition" data-translate="footerService1">Papiers</a></li>
+          <li><a href="#" onclick="showPage('housing'); return false;" class="hover:text-white transition" data-translate="footerService2">Logement</a></li>
+          <li><a href="#" onclick="showPage('health'); return false;" class="hover:text-white transition" data-translate="footerService3">Santé</a></li>
+          <li><a href="#" onclick="showPage('work'); return false;" class="hover:text-white transition" data-translate="footerService4">Emploi</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+      <p data-translate="footerCopyright">© 2024 ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ - Tous droits réservés. Service 100% gratuit et bénévole.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  fr: {
+    siteNameFr: "fraternité",
+    siteSubtitle: "Aide Administrative & Fraternité / خدمة مجانية 100%",
+    navHome: "Accueil",
+    navServices: "Services",
+    navRdv: "Prendre RDV",
+    navHousing: "Logement",
+    navHealth: "Santé",
+    navWork: "Emploi",
+    navVolunteer: "Bénévolat",
+    navAbout: "À propos",
+    navContact: "Contact",
+    heroTag: "Service 100% Gratuit",
+    heroTitle: "Votre aide administrative et fraternelle",
+    heroDesc: "Accompagnement gratuit pour vos démarches, traducteurs arabe↔français, aide au logement, santé et emploi pour tous les immigrants.",
+    heroBtnRdv: "Prendre RDV",
+    heroBtnVolunteer: "Devenir Bénévole",
+    heroCard1: "Papiers",
+    heroCard2: "Logement",
+    heroCard3: "Santé",
+    heroCard4: "Emploi",
+    freeBanner: "Tous nos services sont 100% gratuits. / All our services are 100% free. / جميع خدماتنا مجانية 100%",
+    servicesTitle: "Nos Services d'Aide",
+    servicesDesc: "Une équipe de bénévoles dévoués pour vous accompagner dans toutes vos démarches avec fraternité",
+    service1Title: "Aide Administrative",
+    service1Desc: "Formulaires, demandes, documents officiels. Traducteurs arabe↔français disponibles pour vos rendez-vous.",
+    service2Title: "Aide au Logement",
+    service2Desc: "Recherche de logement, dossiers, accompagnement aux visites, aide aux garanties et démarches.",
+    service3Title: "Accès à la Santé",
+    service3Desc: "Inscription médicale, prise de RDV, accompagnement et traduction lors des consultations.",
+    service4Title: "Emploi & Formation",
+    service4Desc: "CV, lettre de motivation, préparation entretiens, orientation vers formations et offres d'emploi.",
+    learnMore: "En savoir plus",
+    ctaTitle: "Besoin d'aide ? Prenez rendez-vous",
+    ctaDesc: "Nos bénévoles et traducteurs arabe↔français sont là pour vous aider gratuitement",
+    ctaBtn: "Réserver un RDV Gratuit",
+    servicesPageTitle: "Services Administratifs",
+    servicesPageDesc: "Accompagnement complet et gratuit pour toutes vos démarches",
+    translatorTitle: "Traducteurs Arabe↔Français",
+    translatorDesc: "Nos bénévoles traducteurs vous accompagnent gratuitement à tous vos rendez-vous administratifs, médicaux ou juridiques pour faciliter la communication.",
+    freeService: "Service 100% Gratuit",
+    formsTitle: "Aide aux Formulaires",
+    formsDesc: "Remplissage de tous types de formulaires, demandes officielles, courriers administratifs. Nous vous expliquons chaque étape et vérifions vos dossiers.",
+    docsTitle: "Documents que nous pouvons vous aider à obtenir",
+    doc1: "Carte d'identité",
+    doc1Desc: "Demande et renouvellement",
+    doc2: "Actes officiels",
+    doc2Desc: "Naissance, mariage, etc.",
+    doc3: "Allocations",
+    doc3Desc: "CAF, aides sociales",
+    doc4: "Immatriculation",
+    doc4Desc: "Sécurité sociale",
+    doc5: "Ouverture de droits",
+    doc5Desc: "AMU, CMU",
+    doc6: "Autres demandes",
+    doc6Desc: "Tout type de démarche",
+    bookRdvBtn: "Prendre Rendez-vous",
+    rdvTitle: "Prendre un Rendez-vous",
+    rdvDesc: "Remplissez le formulaire, nous vous recontacterons rapidement",
+    rdvNoticeTitle: "Important",
+    rdvNotice: "Après l'envoi de votre demande, une copie de votre email sera envoyée automatiquement à votre adresse et à l'équipe ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ. Nous vous répondrons dans les 48h.",
+    rdvFree: "Service 100% Gratuit - Traducteurs arabe↔français disponibles",
+    formName: "Nom et prénom *",
+    formPhone: "Téléphone *",
+    formEmail: "Adresse email *",
+    formAddress: "Adresse complète *",
+    formObject: "Objet de la demande *",
+    formSelectChoice: "Choisir une option",
+    formObjectAdmin: "Aide administrative / Papiers",
+    formObjectHousing: "Aide au logement",
+    formObjectHealth: "Accès à la santé",
+    formObjectWork: "Emploi / Formation",
+    formObjectTranslator: "Besoin de traducteur arabe↔français",
+    formObjectOther: "Autre demande",
+    formDeadline: "Date d'expiration de la demande (si applicable)",
+    formDeadlineHelp: "Si votre démarche a une date limite",
+    formDetails: "Détails de votre demande *",
+    formConsent: "J'accepte que mes informations soient utilisées par l'équipe ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ pour traiter ma demande. Service 100% gratuit.",
+    formSubmit: "Envoyer ma demande",
+    successTitle: "Demande envoyée avec succès!",
+    successMsg: "Nous avons bien reçu votre demande. Une copie a été envoyée à votre email. Notre équipe vous recontactera sous 48h.",
+    housingTitle: "Aide au Logement",
+    housingDesc: "Accompagnement gratuit pour trouver et obtenir un logement",
+    housingService1: "Recherche de logement",
+    housingService1Desc: "Nous vous aidons à trouver des offres adaptées à votre situation et votre budget dans le parc privé et social.",
+    housingService2: "Constitution de dossier",
+    housingService2Desc: "Préparation complète de votre dossier : garants, justificatifs, attestations. Vérification avant dépôt.",
+    housingService3: "Accompagnement",
+    housingService3Desc: "Présence aux visites, aide à la négociation, lecture et explication du bail. Traducteurs disponibles.",
+    housingTipsTitle: "Nos conseils logement",
+    housingTip1Title: "Documents nécessaires",
+    housingDoc1: "Pièce d'identité en cours de validité",
+    housingDoc2: "3 derniers bulletins de salaire ou justificatifs",
+    housingDoc3: "Avis d'imposition",
+    housingDoc4: "Justificatif de domicile actuel",
+    housingTip2Title: "Aides disponibles",
+    housingAid1: "APL - Aide personnalisée au logement",
+    housingAid2: "FSL - Fonds de solidarité logement",
+    housingAid3: "Garantie Visale (garant gratuit)",
+    housingAid4: "Loca-Pass (avance de caution)",
+    housingFreeReminder: "Tous nos services d'aide au logement sont 100% gratuits",
+    housingCtaBtn: "Demander de l'aide logement",
+    healthTitle: "Accès à la Santé",
+    healthDesc: "Accompagnement médical gratuit avec traducteurs",
+    healthService1: "Ouverture de droits",
+    healthService1Desc: "Aide pour l'inscription à la sécurité sociale, AMU, CMU. Constitution des dossiers et suivi des demandes.",
+    healthService2: "Traducteurs médicaux",
+    healthService2Desc: "Nos bénévoles traducteurs arabe↔français vous accompagnent gratuitement à vos rendez-vous médicaux pour faciliter le dialogue avec les professionnels de santé.",
+    healthStepsTitle: "Comment nous vous aidons",
+    healthStep1: "Prise de contact",
+    healthStep1Desc: "Vous prenez RDV avec nous",
+    healthStep2: "Évaluation",
+    healthStep2Desc: "Nous évaluons vos besoins",
+    healthStep3: "Démarches",
+    healthStep3Desc: "Aide aux inscriptions et RDV",
+    healthStep4: "Accompagnement",
+    healthStep4Desc: "Présence aux consultations",
+    healthEmergency: "En cas d'urgence",
+    healthEmergencyDesc: "Pour toute urgence médicale, composez le 15 (SAMU) ou le 112. Notre association ne gère pas les urgences mais vous accompagne pour tous vos suivis médicaux.",
+    healthFree: "Service d'accompagnement 100% gratuit",
+    healthCtaBtn: "Demander aide médicale",
+    workTitle: "Emploi & Formation",
+    workDesc: "Accompagnement vers l'emploi et la formation professionnelle",
+    workService1: "CV & Lettre",
+    workService1Desc: "Création et amélioration de votre CV, rédaction de lettres de motivation personnalisées. Traducteurs disponibles.",
+    workService2: "Préparation entretiens",
+    workService2Desc: "Simulation d'entretiens d'embauche, conseils personnalisés, techniques de communication professionnelle.",
+    workService3: "Formations",
+    workService3Desc: "Orientation vers des formations professionnelles, cours de français, validation des acquis et compétences.",
+    workResourcesTitle: "Ressources pour l'emploi",
+    workResource1: "Plateformes d'emploi",
+    workSite2: "Sites d'offres locales",
+    workSite3: "Agences d'intérim",
+    workSite4: "Réseau associatif",
+    workResource2: "Formations accessibles",
+    workForm1: "Cours de français (FLE)",
+    workForm2: "Formation professionnelle",
+    workForm3: "Validation des acquis (VAE)",
+    workForm4: "Ateliers compétences numériques",
+    workFree: "Tous nos services d'aide à l'emploi sont 100% gratuits",
+    workCtaBtn: "Demander aide emploi",
+    volunteerTitle: "Devenir Bénévole",
+    volunteerDesc: "Rejoignez notre équipe de fraternité et aidez les immigrants",
+    volunteerWhyTitle: "Pourquoi devenir bénévole ?",
+    volunteerReason1: "Faire une différence",
+    volunteerReason1Desc: "Aidez concrètement des personnes dans le besoin et changez des vies",
+    volunteerReason2: "Rejoindre une communauté",
+    volunteerReason2Desc: "Intégrez une équipe solidaire et bienveillante de volontaires",
+    volunteerReason3: "Développer vos compétences",
+    volunteerReason3Desc: "Apprenez l'arabe, le français, l'accompagnement social et plus",
+    volunteerNeedTitle: "Profils recherchés",
+    volunteerNeed1: "Traducteurs arabe↔français",
+    volunteerNeed1Desc: "Pour accompagner aux RDV médicaux et administratifs",
+    volunteerNeed2: "Aide administrative",
+    volunteerNeed2Desc: "Pour aider aux formulaires et démarches",
+    volunteerNeed3: "Accompagnement logement",
+    volunteerNeed3Desc: "Pour aider à la recherche et aux visites",
+    volunteerNeed4: "Soutien général",
+    volunteerNeed4Desc: "Toute compétence est la bienvenue",
+    volunteerFormTitle: "Inscription Bénévole",
+    formVolName: "Nom et prénom *",
+    formVolEmail: "Email *",
+    formVolPhone: "Téléphone *",
+    formVolAvail: "Disponibilité *",
+    volAvail1: "Semaine (journée)",
+    volAvail2: "Soirée",
+    volAvail3: "Week-end",
+    volAvail4: "Flexible",
+    formVolSkills: "Compétences / Domaines d'aide *",
+    formVolMotiv: "Motivation *",
+    formVolSubmit: "Envoyer ma candidature",
+    volSuccessTitle: "Candidature envoyée!",
+    volSuccessMsg: "Merci pour votre engagement! Notre équipe vous contactera rapidement pour discuter de votre bénévolat.",
+    aboutTitle: "À propos de ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ",
+    aboutDesc: "Notre mission de fraternité et d'entraide",
+    aboutMissionTitle: "Notre Mission",
+    aboutMissionP1: "ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ est une association 100% gratuite dédiée à l'accompagnement des immigrants et personnes en difficulté administrative en France.",
+    aboutMissionP2: "Notre équipe de bénévoles dévoués offre un soutien fraternel dans toutes les démarches : papiers, logement, santé, emploi. Nos traducteurs arabe↔français facilitent la communication.",
+    aboutMissionP3: "Nous croyons en la fraternité, la solidarité et l'inclusion. Chaque personne mérite d'être accompagnée avec dignité et respect.",
+    aboutValuesTitle: "Nos Valeurs",
+    aboutValue1: "Fraternité",
+    aboutValue1Desc: "Solidarité et entraide entre tous",
+    aboutValue2: "Gratuité",
+    aboutValue2Desc: "Tous nos services sont 100% gratuits",
+    aboutValue3: "Dignité",
+    aboutValue3Desc: "Respect et bienveillance envers chacun",
+    aboutValue4: "Confidentialité",
+    aboutValue4Desc: "Vos informations sont protégées",
+    aboutStatsTitle: "Notre impact",
+    aboutStat1: "Personnes aidées",
+    aboutStat2: "Bénévoles actifs",
+    aboutStat3: "Gratuit",
+    contactTitle: "Contactez-nous",
+    contactDesc: "Nous sommes là pour vous aider",
+    contactInfoTitle: "Informations",
+    contactEmailLabel: "Email",
+    contactPhoneLabel: "Téléphone",
+    contactPhoneHours: "Lun-Ven: 9h-18h",
+    contactAddressLabel: "Adresse",
+    contactFree: "Service 100% gratuit - Traducteurs arabe↔français disponibles",
+    contactFormTitle: "Envoyez un message",
+    formSubject: "Sujet *",
+    formMessage: "Message *",
+    formSend: "Envoyer",
+    contactSuccessTitle: "Message envoyé!",
+    contactSuccessMsg: "Nous vous répondrons dans les plus brefs délais.",
+    footerDesc: "Association d'aide administrative gratuite pour tous les immigrants avec traducteurs arabe↔français.",
+    footerFree: "Service 100% Gratuit",
+    footerLinks: "Liens rapides",
+    footerServices: "Nos aides",
+    footerService1: "Papiers",
+    footerService2: "Logement",
+    footerService3: "Santé",
+    footerService4: "Emploi",
+    footerCopyright: "© 2024 ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ - Tous droits réservés. Service 100% gratuit et bénévole."
+  },
+  en: {
+    siteNameFr: "fraternité",
+    siteSubtitle: "Administrative Aid & Fraternity / Free Service 100%",
+    navHome: "Home",
+    navServices: "Services",
+    navRdv: "Book Appointment",
+    navHousing: "Housing",
+    navHealth: "Health",
+    navWork: "Employment",
+    navVolunteer: "Volunteer",
+    navAbout: "About",
+    navContact: "Contact",
+    heroTag: "100% Free Service",
+    heroTitle: "Your administrative and fraternal help",
+    heroDesc: "Free support for your procedures, Arabic↔French translators, housing, health and employment assistance for all immigrants.",
+    heroBtnRdv: "Book Appointment",
+    heroBtnVolunteer: "Become a Volunteer",
+    heroCard1: "Papers",
+    heroCard2: "Housing",
+    heroCard3: "Health",
+    heroCard4: "Employment",
+    freeBanner: "All our services are 100% free. / Tous nos services sont 100% gratuits. / جميع خدماتنا مجانية 100%",
+    servicesTitle: "Our Help Services",
+    servicesDesc: "A dedicated team of volunteers to support you in all your procedures with fraternity",
+    service1Title: "Administrative Help",
+    service1Desc: "Forms, applications, official documents. Arabic↔French translators available for your appointments.",
+    service2Title: "Housing Assistance",
+    service2Desc: "Housing search, applications, visit accompaniment, help with guarantees and procedures.",
+    service3Title: "Healthcare Access",
+    service3Desc: "Medical registration, appointment booking, support and translation during consultations.",
+    service4Title: "Employment & Training",
+    service4Desc: "CV, cover letter, interview preparation, guidance to training and job offers.",
+    learnMore: "Learn more",
+    ctaTitle: "Need help? Book an appointment",
+    ctaDesc: "Our volunteers and Arabic↔French translators are here to help you for free",
+    ctaBtn: "Book a Free Appointment",
+    servicesPageTitle: "Administrative Services",
+    servicesPageDesc: "Complete and free support for all your procedures",
+    translatorTitle: "Arabic↔French Translators",
+    translatorDesc: "Our volunteer translators accompany you free of charge to all your administrative, medical or legal appointments to facilitate communication.",
+    freeService: "100% Free Service",
+    formsTitle: "Forms Assistance",
+    formsDesc: "Filling out all types of forms, official requests, administrative letters. We explain each step and check your files.",
+    docsTitle: "Documents we can help you obtain",
+    doc1: "ID card",
+    doc1Desc: "Application and renewal",
+    doc2: "Official certificates",
+    doc2Desc: "Birth, marriage, etc.",
+    doc3: "Benefits",
+    doc3Desc: "Social assistance",
+    doc4: "Registration",
+    doc4Desc: "Social security",
+    doc5: "Rights opening",
+    doc5Desc: "Healthcare coverage",
+    doc6: "Other requests",
+    doc6Desc: "Any type of procedure",
+    bookRdvBtn: "Book Appointment",
+    rdvTitle: "Book an Appointment",
+    rdvDesc: "Fill out the form, we will contact you quickly",
+    rdvNoticeTitle: "Important",
+    rdvNotice: "After sending your request, a copy of your email will be automatically sent to your address and to the ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ team. We will respond within 48h.",
+    rdvFree: "100% Free Service - Arabic↔French translators available",
+    formName: "Full name *",
+    formPhone: "Phone *",
+    formEmail: "Email address *",
+    formAddress: "Full address *",
+    formObject: "Subject of request *",
+    formSelectChoice: "Choose an option",
+    formObjectAdmin: "Administrative help / Papers",
+    formObjectHousing: "Housing assistance",
+    formObjectHealth: "Healthcare access",
+    formObjectWork: "Employment / Training",
+    formObjectTranslator: "Need Arabic↔French translator",
+    formObjectOther: "Other request",
+    formDeadline: "Request deadline (if applicable)",
+    formDeadlineHelp: "If your procedure has a deadline",
+    formDetails: "Details of your request *",
+    formConsent: "I agree that my information be used by the ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ team to process my request. 100% free service.",
+    formSubmit: "Send my request",
+    successTitle: "Request sent successfully!",
+    successMsg: "We have received your request. A copy has been sent to your email. Our team will contact you within 48h.",
+    housingTitle: "Housing Assistance",
+    housingDesc: "Free support to find and obtain housing",
+    housingService1: "Housing search",
+    housingService1Desc: "We help you find offers adapted to your situation and budget in the private and social sector.",
+    housingService2: "Application preparation",
+    housingService2Desc: "Complete preparation of your file: guarantors, supporting documents, certificates. Verification before submission.",
+    housingService3: "Accompaniment",
+    housingService3Desc: "Presence at visits, negotiation help, lease reading and explanation. Translators available.",
+    housingTipsTitle: "Our housing tips",
+    housingTip1Title: "Required documents",
+    housingDoc1: "Valid ID",
+    housingDoc2: "3 recent pay slips or proof",
+    housingDoc3: "Tax notice",
+    housingDoc4: "Current proof of address",
+    housingTip2Title: "Available aid",
+    housingAid1: "APL - Personalized housing assistance",
+    housingAid2: "FSL - Housing solidarity fund",
+    housingAid3: "Visale Guarantee (free guarantor)",
+    housingAid4: "Loca-Pass (deposit advance)",
+    housingFreeReminder: "All our housing assistance services are 100% free",
+    housingCtaBtn: "Request housing help",
+    healthTitle: "Healthcare Access",
+    healthDesc: "Free medical support with translators",
+    healthService1: "Rights opening",
+    healthService1Desc: "Help with social security registration, healthcare coverage. File preparation and request follow-up.",
+    healthService2: "Medical translators",
+    healthService2Desc: "Our volunteer Arabic↔French translators accompany you free of charge to your medical appointments to facilitate dialogue with healthcare professionals.",
+    healthStepsTitle: "How we help you",
+    healthStep1: "Contact",
+    healthStep1Desc: "You book an appointment with us",
+    healthStep2: "Assessment",
+    healthStep2Desc: "We assess your needs",
+    healthStep3: "Procedures",
+    healthStep3Desc: "Help with registrations and appointments",
+    healthStep4: "Accompaniment",
+    healthStep4Desc: "Presence at consultations",
+    healthEmergency: "In case of emergency",
+    healthEmergencyDesc: "For any medical emergency, call 911 or your local emergency number. Our association does not handle emergencies but accompanies you for all your medical follow-ups.",
+    healthFree: "100% free support service",
+    healthCtaBtn: "Request medical help",
+    workTitle: "Employment & Training",
+    workDesc: "Support towards employment and professional training",
+    workService1: "CV & Cover Letter",
+    workService1Desc: "Creation and improvement of your CV, writing personalized cover letters. Translators available.",
+    workService2: "Interview preparation",
+    workService2Desc: "Job interview simulation, personalized advice, professional communication techniques.",
+    workService3: "Training",
+    workService3Desc: "Guidance to professional training, French courses, validation of experience and skills.",
+    workResourcesTitle: "Employment resources",
+    workResource1: "Job platforms",
+    workSite2: "Local job sites",
+    workSite3: "Temp agencies",
+    workSite4: "Associative network",
+    workResource2: "Accessible training",
+    workForm1: "French courses (FLE)",
+    workForm2: "Professional training",
+    workForm3: "Experience validation",
+    workForm4: "Digital skills workshops",
+    workFree: "All our employment assistance services are 100% free",
+    workCtaBtn: "Request employment help",
+    volunteerTitle: "Become a Volunteer",
+    volunteerDesc: "Join our fraternity team and help immigrants",
+    volunteerWhyTitle: "Why become a volunteer?",
+    volunteerReason1: "Make a difference",
+    volunteerReason1Desc: "Help people in need concretely and change lives",
+    volunteerReason2: "Join a community",
+    volunteerReason2Desc: "Join a caring and supportive team of volunteers",
+    volunteerReason3: "Develop your skills",
+    volunteerReason3Desc: "Learn Arabic, French, social support and more",
+    volunteerNeedTitle: "Profiles sought",
+    volunteerNeed1: "Arabic↔French translators",
+    volunteerNeed1Desc: "To accompany to medical and administrative appointments",
+    volunteerNeed2: "Administrative assistance",
+    volunteerNeed2Desc: "To help with forms and procedures",
+    volunteerNeed3: "Housing support",
+    volunteerNeed3Desc: "To help with search and visits",
+    volunteerNeed4: "General support",
+    volunteerNeed4Desc: "Any skill is welcome",
+    volunteerFormTitle: "Volunteer Registration",
+    formVolName: "Full name *",
+    formVolEmail: "Email *",
+    formVolPhone: "Phone *",
+    formVolAvail: "Availability *",
+    volAvail1: "Weekday",
+    volAvail2: "Evening",
+    volAvail3: "Weekend",
+    volAvail4: "Flexible",
+    formVolSkills: "Skills / Areas of help *",
+    formVolMotiv: "Motivation *",
+    formVolSubmit: "Send my application",
+    volSuccessTitle: "Application sent!",
+    volSuccessMsg: "Thank you for your commitment! Our team will contact you soon to discuss your volunteering.",
+    aboutTitle: "About ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ",
+    aboutDesc: "Our mission of fraternity and mutual aid",
+    aboutMissionTitle: "Our Mission",
+    aboutMissionP1: "ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ is a 100% free association dedicated to supporting immigrants and people with administrative difficulties in France.",
+    aboutMissionP2: "Our team of dedicated volunteers offers fraternal support in all procedures: papers, housing, health, employment. Our Arabic↔French translators facilitate communication.",
+    aboutMissionP3: "We believe in fraternity, solidarity and inclusion. Every person deserves to be supported with dignity and respect.",
+    aboutValuesTitle: "Our Values",
+    aboutValue1: "Fraternity",
+    aboutValue1Desc: "Solidarity and mutual aid among all",
+    aboutValue2: "Free of charge",
+    aboutValue2Desc: "All our services are 100% free",
+    aboutValue3: "Dignity",
+    aboutValue3Desc: "Respect and kindness towards everyone",
+    aboutValue4: "Confidentiality",
+    aboutValue4Desc: "Your information is protected",
+    aboutStatsTitle: "Our impact",
+    aboutStat1: "People helped",
+    aboutStat2: "Active volunteers",
+    aboutStat3: "Free",
+    contactTitle: "Contact Us",
+    contactDesc: "We are here to help you",
+    contactInfoTitle: "Information",
+    contactEmailLabel: "Email",
+    contactPhoneLabel: "Phone",
+    contactPhoneHours: "Mon-Fri: 9am-6pm",
+    contactAddressLabel: "Address",
+    contactFree: "100% free service - Arabic↔French translators available",
+    contactFormTitle: "Send a message",
+    formSubject: "Subject *",
+    formMessage: "Message *",
+    formSend: "Send",
+    contactSuccessTitle: "Message sent!",
+    contactSuccessMsg: "We will respond as soon as possible.",
+    footerDesc: "Free administrative aid association for all immigrants with Arabic↔French translators.",
+    footerFree: "100% Free Service",
+    footerLinks: "Quick links",
+    footerServices: "Our help",
+    footerService1: "Papers",
+    footerService2: "Housing",
+    footerService3: "Health",
+    footerService4: "Employment",
+    footerCopyright: "© 2024 ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ - All rights reserved. 100% free and volunteer service."
+  },
+  ar: {
+    siteNameFr: "fraternité",
+    siteSubtitle: "مساعدة إدارية وأخوية / خدمة مجانية 100%",
+    navHome: "الرئيسية",
+    navServices: "الخدمات",
+    navRdv: "حجز موعد",
+    navHousing: "السكن",
+    navHealth: "الصحة",
+    navWork: "العمل",
+    navVolunteer: "التطوع",
+    navAbout: "من نحن",
+    navContact: "اتصل بنا",
+    heroTag: "خدمة مجانية 100%",
+    heroTitle: "مساعدتكم الإدارية والأخوية",
+    heroDesc: "مرافقة مجانية لإجراءاتكم، مترجمون عربي↔فرنسي، مساعدة في السكن والصحة والعمل لجميع المهاجرين.",
+    heroBtnRdv: "حجز موعد",
+    heroBtnVolunteer: "كن متطوعاً",
+    heroCard1: "أوراق",
+    heroCard2: "سكن",
+    heroCard3: "صحة",
+    heroCard4: "عمل",
+    freeBanner: "جميع خدماتنا مجانية 100% / All our services are 100% free / Tous nos services sont 100% gratuits",
+    servicesTitle: "خدمات المساعدة",
+    servicesDesc: "فريق من المتطوعين الملتزمين لمرافقتكم في جميع إجراءاتكم بروح الأخوة",
+    service1Title: "مساعدة إدارية",
+    service1Desc: "استمارات، طلبات، وثائق رسمية. مترجمون عربي↔فرنسي متوفرون لمواعيدكم.",
+    service2Title: "مساعدة في السكن",
+    service2Desc: "البحث عن سكن، ملفات، مرافقة للزيارات، مساعدة في الضمانات والإجراءات.",
+    service3Title: "الوصول للصحة",
+    service3Desc: "التسجيل الطبي، حجز المواعيد، المرافقة والترجمة أثناء الاستشارات.",
+    service4Title: "العمل والتكوين",
+    service4Desc: "السيرة الذاتية، رسالة التحفيز، التحضير للمقابلات، التوجيه للتكوين وعروض العمل.",
+    learnMore: "اعرف المزيد",
+    ctaTitle: "تحتاج مساعدة؟ احجز موعداً",
+    ctaDesc: "متطوعونا ومترجمونا عربي↔فرنسي هنا لمساعدتكم مجاناً",
+    ctaBtn: "احجز موعد مجاني",
+    servicesPageTitle: "الخدمات الإدارية",
+    servicesPageDesc: "مرافقة كاملة ومجانية لجميع إجراءاتكم",
+    translatorTitle: "مترجمون عربي↔فرنسي",
+    translatorDesc: "يرافقكم متطوعونا المترجمون مجاناً إلى جميع مواعيدكم الإدارية أو الطبية أو القانونية لتسهيل التواصل.",
+    freeService: "خدمة مجانية 100%",
+    formsTitle: "المساعدة في الاستمارات",
+    formsDesc: "ملء جميع أنواع الاستمارات، الطلبات الرسمية، الرسائل الإدارية. نشرح لكم كل خطوة ونتحقق من ملفاتكم.",
+    docsTitle: "الوثائق التي يمكننا مساعدتكم في الحصول عليها",
+    doc1: "بطاقة الهوية",
+    doc1Desc: "طلب وتجديد",
+    doc2: "شهادات رسمية",
+    doc2Desc: "ولادة، زواج، إلخ",
+    doc3: "إعانات",
+    doc3Desc: "مساعدات اجتماعية",
+    doc4: "التسجيل",
+    doc4Desc: "الضمان الاجتماعي",
+    doc5: "فتح الحقوق",
+    doc5Desc: "تغطية صحية",
+    doc6: "طلبات أخرى",
+    doc6Desc: "أي نوع من الإجراءات",
+    bookRdvBtn: "حجز موعد",
+    rdvTitle: "حجز موعد",
+    rdvDesc: "املأ الاستمارة، وسنعاود الاتصال بكم بسرعة",
+    rdvNoticeTitle: "مهم",
+    rdvNotice: "بعد إرسال طلبكم، سيتم إرسال نسخة من بريدكم الإلكتروني تلقائياً إلى عنوانكم وإلى فريق ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ. سنرد عليكم خلال 48 ساعة.",
+    rdvFree: "خدمة مجانية 100% - مترجمون عربي↔فرنسي متوفرون",
+    formName: "الاسم واللقب *",
+    formPhone: "الهاتف *",
+    formEmail: "البريد الإلكتروني *",
+    formAddress: "العنوان الكامل *",
+    formObject: "موضوع الطلب *",
+    formSelectChoice: "اختر خياراً",
+    formObjectAdmin: "مساعدة إدارية / أوراق",
+    formObjectHousing: "مساعدة في السكن",
+    formObjectHealth: "الوصول للصحة",
+    formObjectWork: "العمل / التكوين",
+    formObjectTranslator: "بحاجة لمترجم عربي↔فرنسي",
+    formObjectOther: "طلب آخر",
+    formDeadline: "تاريخ انتهاء الطلب (إن وجد)",
+    formDeadlineHelp: "إذا كان لإجرائك موعد نهائي",
+    formDetails: "تفاصيل طلبكم *",
+    formConsent: "أوافق على استخدام معلوماتي من قبل فريق ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ لمعالجة طلبي. خدمة مجانية 100%.",
+    formSubmit: "إرسال طلبي",
+    successTitle: "تم إرسال الطلب بنجاح!",
+    successMsg: "لقد تلقينا طلبكم. تم إرسال نسخة إلى بريدكم الإلكتروني. سيتصل بكم فريقنا خلال 48 ساعة.",
+    housingTitle: "مساعدة في السكن",
+    housingDesc: "مرافقة مجانية للعثور على سكن والحصول عليه",
+    housingService1: "البحث عن سكن",
+    housingService1Desc: "نساعدكم في العثور على عروض مناسبة لوضعكم وميزانيتكم في القطاع الخاص والاجتماعي.",
+    housingService2: "إعداد الملف",
+    housingService2Desc: "إعداد كامل لملفكم: الضامنون، المستندات، الشهادات. التحقق قبل التقديم.",
+    housingService3: "المرافقة",
+    housingService3Desc: "الحضور للزيارات، المساعدة في التفاوض، قراءة وشرح عقد الإيجار. مترجمون متوفرون.",
+    housingTipsTitle: "نصائحنا للسكن",
+    housingTip1Title: "الوثائق اللازمة",
+    housingDoc1: "بطاقة هوية سارية المفعول",
+    housingDoc2: "آخر 3 كشوف راتب أو إثباتات",
+    housingDoc3: "إشعار ضريبي",
+    housingDoc4: "إثبات السكن الحالي",
+    housingTip2Title: "المساعدات المتاحة",
+    housingAid1: "APL - مساعدة شخصية للسكن",
+    housingAid2: "FSL - صندوق التضامن للسكن",
+    housingAid3: "ضمان Visale (ضامن مجاني)",
+    housingAid4: "Loca-Pass (سلفة الكفالة)",
+    housingFreeReminder: "جميع خدمات المساعدة في السكن مجانية 100%",
+    housingCtaBtn: "طلب مساعدة في السكن",
+    healthTitle: "الوصول للصحة",
+    healthDesc: "مرافقة طبية مجانية مع مترجمين",
+    healthService1: "فتح الحقوق",
+    healthService1Desc: "مساعدة في التسجيل في الضمان الاجتماعي، التغطية الصحية. إعداد الملفات ومتابعة الطلبات.",
+    healthService2: "مترجمون طبيون",
+    healthService2Desc: "يرافقكم متطوعونا المترجمون عربي↔فرنسي مجاناً إلى مواعيدكم الطبية لتسهيل الحوار مع المهنيين الصحيين.",
+    healthStepsTitle: "كيف نساعدكم",
+    healthStep1: "الاتصال",
+    healthStep1Desc: "تحجزون موعداً معنا",
+    healthStep2: "التقييم",
+    healthStep2Desc: "نقيم احتياجاتكم",
+    healthStep3: "الإجراءات",
+    healthStep3Desc: "مساعدة في التسجيلات والمواعيد",
+    healthStep4: "المرافقة",
+    healthStep4Desc: "الحضور للاستشارات",
+    healthEmergency: "في حالة الطوارئ",
+    healthEmergencyDesc: "لأي طارئ طبي، اتصل بالرقم 15 (SAMU) أو 112. جمعيتنا لا تتعامل مع الطوارئ ولكنها ترافقكم في جميع متابعاتكم الطبية.",
+    healthFree: "خدمة مرافقة مجانية 100%",
+    healthCtaBtn: "طلب مساعدة طبية",
+    workTitle: "العمل والتكوين",
+    workDesc: "مرافقة نحو العمل والتكوين المهني",
+    workService1: "السيرة الذاتية والرسالة",
+    workService1Desc: "إنشاء وتحسين سيرتكم الذاتية، كتابة رسائل تحفيز شخصية. مترجمون متوفرون.",
+    workService2: "التحضير للمقابلات",
+    workService2Desc: "محاكاة مقابلات العمل، نصائح شخصية، تقنيات التواصل المهني.",
+    workService3: "التكوينات",
+    workService3Desc: "التوجيه نحو التكوين المهني، دورات اللغة الفرنسية، التحقق من الخبرات والمهارات.",
+    workResourcesTitle: "موارد العمل",
+    workResource1: "منصات العمل",
+    workSite2: "مواقع العروض المحلية",
+    workSite3: "وكالات العمل المؤقت",
+    workSite4: "الشبكة الجمعوية",
+    workResource2: "تكوينات متاحة",
+    workForm1: "دورات اللغة الفرنسية",
+    workForm2: "تكوين مهني",
+    workForm3: "التحقق من الخبرات",
+    workForm4: "ورشات المهارات الرقمية",
+    workFree: "جميع خدمات المساعدة في العمل مجانية 100%",
+    workCtaBtn: "طلب مساعدة في العمل",
+    volunteerTitle: "كن متطوعاً",
+    volunteerDesc: "انضم إلى فريقنا الأخوي وساعد المهاجرين",
+    volunteerWhyTitle: "لماذا تصبح متطوعاً؟",
+    volunteerReason1: "إحداث فرق",
+    volunteerReason1Desc: "ساعد أشخاصاً محتاجين بشكل ملموس وغير حياتهم",
+    volunteerReason2: "الانضمام إلى مجتمع",
+    volunteerReason2Desc: "انضم إلى فريق متضامن ورحيم من المتطوعين",
+    volunteerReason3: "تطوير مهاراتك",
+    volunteerReason3Desc: "تعلم العربية، الفرنسية، الدعم الاجتماعي وأكثر",
+    volunteerNeedTitle: "الملفات المطلوبة",
+    volunteerNeed1: "مترجمون عربي↔فرنسي",
+    volunteerNeed1Desc: "للمرافقة في المواعيد الطبية والإدارية",
+    volunteerNeed2: "مساعدة إدارية",
+    volunteerNeed2Desc: "للمساعدة في الاستمارات والإجراءات",
+    volunteerNeed3: "مرافقة السكن",
+    volunteerNeed3Desc: "للمساعدة في البحث والزيارات",
+    volunteerNeed4: "دعم عام",
+    volunteerNeed4Desc: "أي مهارة مرحب بها",
+    volunteerFormTitle: "تسجيل المتطوعين",
+    formVolName: "الاسم واللقب *",
+    formVolEmail: "البريد الإلكتروني *",
+    formVolPhone: "الهاتف *",
+    formVolAvail: "التوفر *",
+    volAvail1: "أيام الأسبوع",
+    volAvail2: "مساءً",
+    volAvail3: "عطلة نهاية الأسبوع",
+    volAvail4: "مرن",
+    formVolSkills: "المهارات / مجالات المساعدة *",
+    formVolMotiv: "الدافع *",
+    formVolSubmit: "إرسال طلبي",
+    volSuccessTitle: "تم إرسال الطلب!",
+    volSuccessMsg: "شكراً لالتزامكم! سيتصل بكم فريقنا قريباً لمناقشة تطوعكم.",
+    aboutTitle: "حول ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ",
+    aboutDesc: "مهمتنا في الأخوة والمساعدة المتبادلة",
+    aboutMissionTitle: "مهمتنا",
+    aboutMissionP1: "ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ هي جمعية مجانية 100% مكرسة لمرافقة المهاجرين والأشخاص الذين يواجهون صعوبات إدارية في فرنسا.",
+    aboutMissionP2: "يقدم فريقنا من المتطوعين الملتزمين دعماً أخوياً في جميع الإجراءات: أوراق، سكن، صحة، عمل. مترجمونا عربي↔فرنسي يسهلون التواصل.",
+    aboutMissionP3: "نؤمن بالأخوة والتضامن والشمول. كل شخص يستحق أن يُرافق بكرامة واحترام.",
+    aboutValuesTitle: "قيمنا",
+    aboutValue1: "الأخوة",
+    aboutValue1Desc: "التضامن والمساعدة المتبادلة بين الجميع",
+    aboutValue2: "المجانية",
+    aboutValue2Desc: "جميع خدماتنا مجانية 100%",
+    aboutValue3: "الكرامة",
+    aboutValue3Desc: "الاحترام واللطف تجاه الجميع",
+    aboutValue4: "السرية",
+    aboutValue4Desc: "معلوماتكم محمية",
+    aboutStatsTitle: "تأثيرنا",
+    aboutStat1: "أشخاص تمت مساعدتهم",
+    aboutStat2: "متطوعون نشطون",
+    aboutStat3: "مجاني",
+    contactTitle: "اتصل بنا",
+    contactDesc: "نحن هنا لمساعدتكم",
+    contactInfoTitle: "معلومات",
+    contactEmailLabel: "البريد الإلكتروني",
+    contactPhoneLabel: "الهاتف",
+    contactPhoneHours: "الاثنين-الجمعة: 9ص-6م",
+    contactAddressLabel: "العنوان",
+    contactFree: "خدمة مجانية 100% - مترجمون عربي↔فرنسي متوفرون",
+    contactFormTitle: "أرسل رسالة",
+    formSubject: "الموضوع *",
+    formMessage: "الرسالة *",
+    formSend: "إرسال",
+    contactSuccessTitle: "تم إرسال الرسالة!",
+    contactSuccessMsg: "سنرد عليكم في أقرب وقت ممكن.",
+    footerDesc: "جمعية مساعدة إدارية مجانية لجميع المهاجرين مع مترجمين عربي↔فرنسي.",
+    footerFree: "خدمة مجانية 100%",
+    footerLinks: "روابط سريعة",
+    footerServices: "مساعداتنا",
+    footerService1: "أوراق",
+    footerService2: "سكن",
+    footerService3: "صحة",
+    footerService4: "عمل",
+    footerCopyright: "© 2024 ⲫⲣⲁⲧⲉⲣⲛⲓⲧⲉ - جميع الحقوق محفوظة. خدمة مجانية 100% وتطوعية."
+  }
+};
+
+let currentLang = 'fr';
+let currentPage = 'home';
+
+function switchLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.body.className = lang === 'ar' ? 'bg-gray-50 ar' : 'bg-gray-50';
+  
+  document.querySelectorAll('.lang-switcher button').forEach(btn => btn.classList.remove('active'));
+  document.getElementById('lang-' + lang).classList.add('active');
+  
+  document.querySelectorAll('[data-translate]').forEach(el => {
+    const key = el.getAttribute('data-translate');
+    if (translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+  
+  document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+    const key = el.getAttribute('data-translate-placeholder');
+    if (key && translations[lang][key]) {
+      el.placeholder = translations[lang][key];
+    }
+  });
+}
+
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + pageId);
+  if (page) {
+    page.classList.add('active');
+    currentPage = pageId;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+    document.querySelectorAll(`a[onclick*="showPage('${pageId}')"]`).forEach(link => link.classList.add('active'));
+  }
+}
+
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function handleRdvSubmit(e) {
+  e.preventDefault();
+  document.getElementById('rdvSuccess').classList.remove('hidden');
+  e.target.reset();
+  setTimeout(() => {
+    document.getElementById('rdvSuccess').classList.add('hidden');
+  }, 6000);
+}
+
+function handleVolunteerSubmit(e) {
+  e.preventDefault();
+  document.getElementById('volunteerSuccess').classList.remove('hidden');
+  e.target.reset();
+  setTimeout(() => {
+    document.getElementById('volunteerSuccess').classList.add('hidden');
+  }, 6000);
+}
+
+function handleContactSubmit(e) {
+  e.preventDefault();
+  document.getElementById('contactSuccess').classList.remove('hidden');
+  e.target.reset();
+  setTimeout(() => {
+    document.getElementById('contactSuccess').classList.add('hidden');
+  }, 6000);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  switchLang('fr');
+  showPage('home');
+});
+</script>
+
+</body>
+</html>
